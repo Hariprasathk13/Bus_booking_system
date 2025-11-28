@@ -9,11 +9,16 @@ const router = express.Router();
 router.post('/register', async (req, res) => {
   const { name, email, password, role } = req.body;
   const hashed = await bcrypt.hash(password, 10);
+try {
   await db.execute(
     'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
     [name, email, hashed, role || 'user']
   );
   res.json({ message: 'User registered successfully' });
+} catch (error) {
+  res.json({ message: 'User already exists' });
+  
+}
 });
 
 // Login

@@ -9,6 +9,8 @@ import  busRoutes  from "./routes/busRoutes.js";
 import tripRoutes from "./routes/tripRoutes.js";
 import seatRoutes from "./routes/seatsRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
+
 
 dotenv.config();
 const app = express();
@@ -22,6 +24,7 @@ app.use('/api/trips',tripRoutes);
 app.use('/api/seats',seatRoutes);
 app.use('/api/user',userRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use("/api/admin", adminRoutes);
 
 
 app.get('/', (req, res) => res.send('🚍 Bus Booking API running...'));
